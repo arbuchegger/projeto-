@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14241c">
+  <meta name="description" content="Nexo Store — tecnologia, casa, moda e ofertas.">
+  <title>Nexo Store | Compre melhor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">Frete grátis acima de R$ 199 <i>•</i> Compra 100% segura <i>•</i> 10% OFF no Pix</div>
+  <header class="header">
+    <a class="logo" href="#inicio"><b>N</b>NEXO</a>
+    <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="O que você está procurando?" aria-label="Pesquisar"><button aria-label="Pesquisar">⌕</button></form>
+    <div class="user-actions">
+      <button class="account" id="accountBtn">◉ <span><small>Olá, entre</small><strong>Minha conta</strong></span></button>
+      <button class="favorite-head" id="favoritesBtn" aria-label="Favoritos">♡<b id="favoriteCount">0</b></button>
+      <button class="cart-head" id="cartBtn">🛒 <span><small>Meu carrinho</small><strong id="headerTotal">R$ 0,00</strong></span><b id="cartCount">0</b></button>
+    </div>
+  </header>
+  <nav class="categories">
+    <button class="category active" data-category="Todos">Todos</button><button class="category" data-category="Tecnologia">Tecnologia</button><button class="category" data-category="Casa">Casa</button><button class="category" data-category="Moda">Moda</button><button class="category" data-category="Esporte">Esporte</button><button class="category" data-category="Beleza">Beleza</button><a href="#ofertas">⚡ Ofertas do dia</a>
+  </nav>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy"><span class="kicker">SEMANA NEXO</span><h1>Seu próximo favorito<br>está <em>aqui.</em></h1><p>Produtos escolhidos para deixar sua rotina mais simples, bonita e conectada.</p><a class="primary" href="#ofertas">Ver ofertas <b>→</b></a><small><i>★★★★★</i> <strong>4,9</strong> por mais de 12 mil clientes</small></div>
+      <div class="hero-art"><div class="circle"></div><div class="showcase">🎧<span>A partir de <strong>R$ 149</strong></span></div><div class="delivery">🚚 <span><b>Entrega rápida</b><small>Para todo o Brasil</small></span></div></div>
+    </section>
+    <section class="benefits"><article>🚚 <span><b>Entrega para todo Brasil</b><small>Receba onde estiver</small></span></article><article>↻ <span><b>Troca fácil</b><small>Até 30 dias para trocar</small></span></article><article>🔒 <span><b>Pagamento seguro</b><small>Seus dados protegidos</small></span></article><article>💳 <span><b>Até 12x sem juros</b><small>Parcela mínima de R$ 20</small></span></article></section>
+
+    <section class="products" id="ofertas">
+      <div class="section-head"><div><span class="kicker">PREÇOS ESPECIAIS</span><h2>Ofertas que valem a pena</h2><p id="resultText">Seleção especial para você</p></div><label>Ordenar por: <select id="sortSelect"><option value="featured">Mais relevantes</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="rating">Melhor avaliação</option></select></label></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty hidden" id="emptyState"><b>⌕</b><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou categoria.</p><button id="clearSearch" class="outline">Limpar busca</button></div>
+    </section>
+    <section class="newsletter"><div><span class="kicker">OFERTAS EM PRIMEIRA MÃO</span><h2>Entre para o clube Nexo.</h2><p>Receba novidades e ganhe <b>R$ 20 OFF</b> na primeira compra.</p></div><form id="newsletterForm"><input type="email" placeholder="Seu melhor e-mail" required><button>Quero meu desconto →</button></form></section>
+  </main>
+  <footer><a class="logo" href="#inicio"><b>N</b>NEXO</a><p>Produtos que conectam com você.</p><small>© 2026 Nexo Store. Projeto demonstrativo.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer">
+    <header><div><span class="kicker">SEU CARRINHO</span><h2>Minha sacola <small id="drawerCount">(0)</small></h2></div><button class="close" data-close>×</button></header>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">🛒<h3>Seu carrinho está vazio</h3><p>Adicione produtos e eles aparecerão aqui.</p><button class="outline" data-close>Continuar comprando</button></div>
+    <div class="cart-footer hidden" id="cartFooter">
+      <div class="progress"><span id="shippingMessage"></span><i><b id="shippingBar"></b></i></div>
+      <div class="coupon"><input id="couponInput" placeholder="Cupom de desconto"><button id="couponBtn">Aplicar</button></div>
+      <div class="summary"><p><span>Subtotal</span><b id="subtotal"></b></p><p class="hidden" id="discountRow"><span>Desconto</span><b id="discount"></b></p><p class="total"><span>Total</span><b id="drawerTotal"></b></p><small>ou em até 12x sem juros</small></div>
+      <button class="checkout-button" id="checkoutBtn">Finalizar compra <b>→</b></button>
+    </div>
+  </aside>
+
+  <section class="modal" id="checkoutModal">
+    <header><div><span class="kicker">CHECKOUT SEGURO</span><h2>Finalizar compra</h2></div><button class="close" data-close>×</button></header>
+    <div class="steps"><b>1. Dados</b><span>2. Entrega</span><span>3. Pagamento</span></div>
+    <form id="checkoutForm" novalidate>
+      <h3>Seus dados</h3><p class="note">Os dados serão usados apenas para processar este pedido.</p>
+      <div class="form-grid">
+        <label class="full">Nome completo<input name="name" autocomplete="name" required placeholder="Como está no documento"><small></small></label>
+        <label>CPF<input name="cpf" inputmode="numeric" maxlength="14" required placeholder="000.000.000-00"><small></small></label>
+        <label>Data de nascimento<input name="birth" type="date" required><small></small></label>
+        <label>E-mail<input name="email" type="email" required placeholder="voce@email.com"><small></small></label>
+        <label>Celular<input name="phone" inputmode="tel" maxlength="15" required placeholder="(00) 00000-0000"><small></small></label>
+      </div>
+      <h3>Endereço de entrega</h3>
+      <div class="form-grid">
+        <label>Região<select name="region" required><option value="">Selecione</option><option>Norte</option><option>Nordeste</option><option>Centro-Oeste</option><option>Sudeste</option><option>Sul</option></select><small></small></label>
+        <label>Estado<select name="state" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><small></small></label>
+        <label>CEP<input name="zip" inputmode="numeric" maxlength="9" required placeholder="00000-000"><small></small></label>
+        <label>Cidade<input name="city" required placeholder="Sua cidade"><small></small></label>
+        <label class="full">Endereço<input name="address" required placeholder="Rua, avenida..."><small></small></label>
+        <label>Número<input name="number" required placeholder="123 ou S/N"><small></small></label>
+        <label>Complemento<input name="complement" placeholder="Apto, bloco (opcional)"><small></small></label>
+      </div>
+      <fieldset><legend>Forma de pagamento</legend><label class="payment"><input type="radio" name="payment" value="pix" checked> ◆ <span><b>Pix</b><small>10% de desconto</small></span></label><label class="payment"><input type="radio" name="payment" value="card"> ▣ <span><b>Cartão</b><small>Até 12x sem juros</small></span></label></fieldset>
+      <div class="order-total"><span>Total do pedido</span><b id="checkoutTotal"></b></div><button class="checkout-button">Confirmar pedido seguro <b>→</b></button>
+    </form>
+  </section>
+
+  <section class="success" id="successModal"><div>✓</div><span class="kicker">PEDIDO CONFIRMADO</span><h2>Compra realizada!</h2><p>Seu pedido <b id="orderNumber"></b> foi recebido. Enviamos os detalhes para seu e-mail.</p><button class="primary" id="finishBtn">Voltar para a loja</button></section>
+  <div class="toast" id="toast"></div>
+  <script src="js.js"></script>
+</body>
+</html>
